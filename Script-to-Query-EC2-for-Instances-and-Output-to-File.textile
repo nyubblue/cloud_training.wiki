@@ -1,0 +1,15 @@
+`aws ec2 describe-instances \`
+   `--query 'Reservations[*].Instances[*].PublicIpAddress' \`
+   `--output text >> inventory`aws ec2 describe-instances \
+   --query 'Reservations[*].Instances[*].PublicIpAddress' \
+   --output text >> inventory
+
+
+
+Sample:
+
+aws ec2 describe-instances \
+\
+ 	   --query 'Reservations[*].Instances[*].PublicIpAddress' \
+      --filters "Name=tag:Name,Values=myProjectEC2" \
+      --output text >> inventory
